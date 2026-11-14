@@ -488,7 +488,7 @@ nav {
     every textbox is cropped to ex (only the text needs it, but aligning the elements is easier with all of them cut. */
     animation-timing-function: linear;
     animation-fill-mode: both;
-    /* animation-timeline: scroll(root); */
+    animation-timeline: scroll(root);
     animation-range: 
         calc(var(--h-navbar) + var(--scrollpad)) 
         calc(var(--h-navbar) + var(--h-title-full) - var(--h-title-small));
@@ -616,7 +616,8 @@ nav {
         --INT-GRADEND: 64px; /* BUG: for some reason firefox jumps if there's a var here... */
     }
 }
-.title-fadertop {
+
+/* .title-fadertop {
     --faderdir: to bottom;
     height: 40px;
 
@@ -624,8 +625,22 @@ nav {
     position: absolute;
     bottom: 0;
     translate: 0 calc(100% - 5px);
-    border-top: var(--col-bg1) solid 5px; /* this fixes hairline of cards showing through between fader and title */
+    border-top: var(--col-bg1) solid 5px; this fixes hairline of cards showing through between fader and title
+} */
+
+.title-fadertop {
+    --faderdir: to bottom;
+    z-index: 49; /* just below the title (50), above the cards */
+    position: sticky;
+    top: calc(var(--h-title-small) - 5px); /* overlap the collapsed title by the border width */
+    height: 45px; /* 40px gradient + 5px solid border */
+    width: 100%;
+    margin-top: -5px; /* tuck the border under the title in flow, too */
+    margin-bottom: calc(-45px + 5px - var(--page-gap)); /* take no space and cancel the extra flex gap */
+    border-top: var(--col-bg1) solid 5px; /* keeps the hairline fix */
 }
+
+
 /* */
 /* */
 /* */ 
@@ -694,12 +709,24 @@ nav {
     mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 1.0) 100%);
 }
 .footer-faderbot {
-    --faderdir: to top;
+    /* --faderdir: to top;
     height: 40px;
 
     z-index: 99;
     position: fixed;
     bottom: 0;
+    left: 0;
+    width: 100%; */
+
+
+    --faderdir: to top;
+    --fader-bleed: 80px; /* solid bg hanging below the viewport edge, hides lag of mobile toolbar */
+    height: calc(40px + var(--fader-bleed)); /* border-box: includes the bleed border */
+    border-bottom: var(--fader-bleed) solid var(--col-bg1); /* gradient stays in the padding-box above it */
+
+    z-index: 99;
+    position: fixed;
+    bottom: calc(-1 * var(--fader-bleed));
     left: 0;
     width: 100%;
 }
