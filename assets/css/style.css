@@ -85,12 +85,9 @@
     --max-content-width: 1280px; 
     --page-gutter: 40px; /* maybe this could be adjusted to device ... looks quite large on mobile */
     --page-gap: 40px;
-
     --deco-gridlw: 1px; /* width of blueprint grid */
     --gridmajor-l: 96px;
-
     --hover-anim-time: 0.2s; /* used by everything for now ?! */
-
     --faintborder-w: 1px; /* for the faintborder */
     --corners-w: 2px; /* for the corners */
 
@@ -98,6 +95,7 @@
     --h-navbar: 64px;
     --hairline-navbox: 1px; /* hairline width below navbox */
     --navbutton-gap: 5px; /* flex gap between buttons */
+    --sidebutton-gap: 16px; /* vertical flex gap between the sidebar version of the buttons */
     --navbutton-nrtextgap: 8px; /* gap between number and text in button */
     --sidebar-anim-time: 0.2s;
 
@@ -126,7 +124,7 @@
     --margintop-p: 10px;
     --margintop-ulol: 15px;
     --margintop-li: 7px;
-    --margintop-fig: 15px;
+    --margintop-fig: 20px;
 
     --listindent: 16px;
     --listmarkerwidth: 16px;
@@ -419,7 +417,7 @@ nav {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--navbutton-gap);
+    gap: var(--sidebutton-gap);
     background-color: var(--col-bg1);
     border-left: var(--col-border3) solid var(--hairline-navbox);
     
@@ -490,7 +488,7 @@ nav {
     every textbox is cropped to ex (only the text needs it, but aligning the elements is easier with all of them cut. */
     animation-timing-function: linear;
     animation-fill-mode: both;
-    animation-timeline: scroll(root);
+    /* animation-timeline: scroll(root); */
     animation-range: 
         calc(var(--h-navbar) + var(--scrollpad)) 
         calc(var(--h-navbar) + var(--h-title-full) - var(--h-title-small));
