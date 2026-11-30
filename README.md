@@ -2,10 +2,10 @@ TODO:
 - scrollbar formatting? (especially deal with scrollbar on expanded cards)
 - adjust mobile scaling (gutters, when to break cards, when to show sidebar, clear limits)
 - cleanup magic numbers
-- uniform color vars¨
+- uniform color vars
 - grid alignment (with title, height, left-right and desc)
 - hover animations consistent (also on all interactiable elements, but very light)
-- cleanup css structure in general
+- cleanup css structure (newly added parts)
 - finetune design, font sizes and colors
 - cleanup z indexes (manage contexts)
 - rename navbar classes
@@ -25,7 +25,6 @@ For Later:
 - dither fade?
 - skill badges (dot matrix)
 - dark and light mode and properly incorporating it in design
-- crazy animated card opening (and really look into how to do that, starting with FLIP)
 
 
 

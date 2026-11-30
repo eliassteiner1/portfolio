@@ -3,7 +3,7 @@ title: "Portfolio Website"
 cover: /assets/files/digital/portf/cover.png
 image: /assets/files/digital/portf/cover.png
 year: "2026"
-desc: ""
+desc: "Making my own portfolio website to learn more about web development and design."
 ---
 
 # Links
