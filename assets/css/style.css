@@ -1201,6 +1201,7 @@ nav {
 .carouselfig-main > img {
     flex: 0 0 100%; /* prevents images from shrinking to fit */
     object-fit: cover;
+    min-width: 0; /* bugfix: prevents iOs devices from scaling focused image! */
     scroll-snap-align: center; /* neede for parent to know where to snap to */
 }
 .carouselfig-thumbs {
